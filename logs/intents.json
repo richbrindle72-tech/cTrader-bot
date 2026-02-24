@@ -1,0 +1,52 @@
+[
+  {
+    "time": "2026-02-20 20:45:00+00:00",
+    "symbol": "UK100",
+    "side": "long",
+    "score": 91,
+    "p_eff": 0.8627,
+    "model_prob": 0.8627,
+    "p_win": 0.9638,
+    "filter_samples": 164,
+    "entry": 10714.6,
+    "stop0": 10703.678571,
+    "stop": 10703.678571,
+    "target": 10733.7125,
+    "tp1_level": 10725.521429,
+    "tp2_level": 10736.442857,
+    "tp3_level": 10747.364286,
+    "tp_fracs": [
+      0.5,
+      0.25,
+      0.25
+    ],
+    "tp_rr_multiples": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "tp1_frac": 0.5,
+    "tp2_frac": 0.25,
+    "tp3_frac": 0.25,
+    "tp1_rr": 1.0,
+    "tp2_rr": 2.0,
+    "tp3_rr": 3.0,
+    "rr_plan": 1.75,
+    "rr_ev": 1.75,
+    "atr": 10.921429,
+    "reasons": [
+      "EMA bull stack",
+      "Near EMA pullback",
+      "MACD hist > 0",
+      "Near session VWAP",
+      "Near HVN/LVN",
+      "Session=newyork",
+      "Synergy boost"
+    ],
+    "risk_dollars": 100.0,
+    "notional_cap": 20000.0,
+    "stop_distance": 10.921429,
+    "open_positions": 4,
+    "risk_decay": 0.4
+  }
+]

@@ -1,0 +1,293 @@
+broker:
+  host: live.ctraderapi.com
+  port: 5035
+account:
+  account_id: 45813230
+  client_id: 20873_0kYzEJCFkVXdaFsv2GHu0bf7JTU7gBzFOKWg5Qb4IMmMirWp9w
+  client_secret: EmIwWcCGbc9wF9IITCQbBuleBfxxuaUnD9KxeKKKfEdI4bzIc
+  access_token: VKZuvAuImdqn6OXWtKrVkAUDzSfobvkcKT7Re5rinA0
+timeframe:
+  minutes: [1, 5, 15]
+  lookback_days: 30
+  stale_minutes: 240
+  topup_days: 3
+  lookback_days_by_tf:
+    1: 3
+    5: 7
+    15: 365
+  chunk_days_by_tf:
+    1: 1
+    5: 3
+    15: 14
+  max_bars_per_req: 5000
+sessions:
+  enabled:
+  - london
+  - newyork
+  london:
+    tz: Europe/London
+    start: 08:00
+    end: '17:00'
+  newyork:
+    tz: America/New_York
+    start: 08:00
+    end: '17:00'
+symbols:
+  XAUUSD:
+    symbolId: 41
+  XAGUSD:
+    symbolId: 42
+  UK100:
+    symbolId: 107
+  SP500:
+    symbolId: 110
+  NAS100:
+    symbolId: 111
+  DAX30:
+    symbolId: 115
+volume_profile:
+  lookback: 400
+  bins:
+    NAS100: 10
+    SP500: 2
+    DAX30: 10
+    UK100: 5
+    XAUUSD: 1
+    XAGUSD: 1
+  hvn_count: 3
+  lvn_count: 3
+  smooth_bins: 3
+risk:
+  equity: 100000
+  risk_per_trade: 0.0025
+  max_notional_frac: 0.2
+  max_positions_total: 3
+  max_positions_per_symbol: 1
+  cooldown_minutes: 120
+  max_daily_loss_frac: 0.01
+  risk_decay_by_open_positions:
+    '0': 1.0
+    '1': 1.0
+    '2': 0.7
+    '3': 0.5
+    '4': 0.4
+  confidence_sizing:
+    enabled: true
+    prob_min: 0.55
+    prob_max: 0.8
+    factor_min: 0.6
+    factor_max: 1.2
+trade:
+  stop_atr_mult: 1.0
+  rr: 1.75
+  min_stop_atr_mult: 0.8
+  force_rr: 1.75
+  tp_stages:
+    enabled: true
+    use_optimizer_params: true
+    rr_multiples:
+    - 1.0
+    - 2.0
+    - 3.0
+    fractions:
+    - 0.5
+    - 0.25
+    - 0.25
+    move_sl:
+      after_tp1: breakeven
+      after_tp2: tp1
+optimizer:
+  lookback_days: 60
+  min_trades_per_symbol: 20
+  exploration:
+    enabled: true
+    epsilon: 0.1
+    top_k: 3
+  per_symbol:
+    DAX30:
+      stop_atr_mult: 1.0
+      rr: 0.8
+      min_stop_atr_mult: 0.8
+    NAS100:
+      stop_atr_mult: 1.0
+      rr: 0.8
+      min_stop_atr_mult: 0.8
+    SP500:
+      stop_atr_mult: 1.0
+      rr: 0.8
+      min_stop_atr_mult: 0.8
+    UK100:
+      stop_atr_mult: 1.0
+      rr: 0.8
+      min_stop_atr_mult: 0.8
+    XAGUSD:
+      stop_atr_mult: 1.0
+      rr: 0.8
+      min_stop_atr_mult: 0.8
+    XAUUSD:
+      stop_atr_mult: 1.0
+      rr: 0.8
+      min_stop_atr_mult: 0.8
+  enabled: true
+  min_closed_trades_total: 25
+  min_trades_per_candidate: 8
+  min_improvement: 0.04
+  shrinkage_k: 12.0
+  std_weight: 0.6
+  mdd_weight: 0.25
+  pf_weight: 0.1
+  frac_min: 0.1
+  frac_max: 0.8
+  rr_min: 0.5
+  rr_max: 4.0
+signals:
+  swing_lookback: 6
+  vwap_dist_atr: 0.25
+  node_dist_atr: 0.35
+  rsi_os: 30
+  rsi_ob: 70
+  stoch_os: 20
+  stoch_ob: 80
+regime:
+  volatility:
+    enabled: true
+    lookback_bars: 800
+    min_atr_percentile: 0.2
+    max_atr_percentile: 0.98
+    min_atr_floor_by_symbol:
+      XAUUSD: 1e-6
+      XAGUSD: 1e-6
+      UK100: 1e-6
+      SP500: 1e-6
+      NAS100: 1e-6
+      DAX30: 1e-6
+model:
+  prob_temperature: 2.5
+  horizon_bars: 16
+  atr_period: 14
+  atr_sl_mult: 1.0
+  atr_tp_mult: 1.75
+  structure_buffer_atr: 0.15
+  auto_flip: true
+  score_threshold: 45
+  prob_threshold: 0.65
+  override_score: 55
+  min_override_prob: 0.55
+  pwin_threshold: 0.55
+  pwin_gate_enabled: true
+  min_filter_samples_for_gate: 150
+  pro_gate:
+    enabled: true
+    blend_model_and_filter: 0.6
+    ev_threshold: 0.0
+    rr_for_ev: 1.75
+  per_symbol:
+    DAX30:
+      enabled_short: true
+      long:
+        enabled: true
+        score_threshold: 44
+        prob_threshold: 0.68
+        override_score: 70
+      score_threshold: 65
+      override_score: 80
+      prob_threshold: 0.65
+      min_override_prob: 0.6
+    NAS100:
+      enabled_short: true
+      long:
+        enabled: true
+        score_threshold: 46
+        prob_threshold: 0.6384
+        override_score: 79
+      score_threshold: 60
+      override_score: 75
+      prob_threshold: 0.65
+      min_override_prob: 0.6
+    UK100:
+      long:
+        enabled: true
+        score_threshold: 47
+        prob_threshold: 0.6384
+        override_score: 85
+      short:
+        enabled: true
+        score_threshold: 47
+        prob_threshold: 0.68
+        override_score: 89
+      score_threshold: 55
+      override_score: 70
+      prob_threshold: 0.65
+      min_override_prob: 0.6
+    SP500:
+      long:
+        enabled: true
+      short:
+        enabled: true
+      score_threshold: 55
+      override_score: 70
+      prob_threshold: 0.65
+      min_override_prob: 0.6
+    XAGUSD:
+      long:
+        enabled: true
+        score_threshold: 44
+        prob_threshold: 0.6883
+        override_score: 70
+      short:
+        enabled: true
+    XAUUSD:
+      long:
+        enabled: true
+        score_threshold: 43
+        prob_threshold: 0.6467
+        override_score: 61
+      short:
+        enabled: true
+      score_threshold: 60
+      override_score: 75
+      prob_threshold: 0.65
+      min_override_prob: 0.6
+  learning:
+    enabled: true
+    min_trades_per_side: 120
+    smoothing_alpha_min: 0.05
+    smoothing_alpha_max: 0.25
+    target_trades_for_max_alpha: 1500
+    score_grid_min: 35
+    score_grid_max: 95
+    score_grid_step: 5
+    prob_grid_min: 0.52
+    prob_grid_max: 0.7
+    prob_grid_step: 0.02
+  per_symbol:
+    DAX30:
+      long:
+        enabled: true
+      short:
+        enabled: true
+    NAS100:
+      long:
+        enabled: true
+      short:
+        enabled: true
+    UK100:
+      long:
+        enabled: true
+      short:
+        enabled: true
+    SP500:
+      long:
+        enabled: true
+      short:
+        enabled: true
+    XAGUSD:
+      long:
+        enabled: true
+      short:
+        enabled: true
+    XAUUSD:
+      long:
+        enabled: true
+      short:
+        enabled: true
